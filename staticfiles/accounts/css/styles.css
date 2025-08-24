@@ -1,0 +1,7 @@
+/* styles.css */
+.instructions {
+    display: none;
+    color: #555;
+    margin-top: 5px;
+    font-size: 0.9em;
+}

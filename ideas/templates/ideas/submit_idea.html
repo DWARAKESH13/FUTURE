@@ -1,0 +1,160 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Submit Idea - Fubo{% endblock %}
+
+{% block content %}
+<body style="background-image: url('{% static "core/img/jg.gif" %}'); background-size: cover; background-repeat:no-repeat;">
+    <audio loop autoplay>
+        <source src="static\core\img\music.mp3" type="audio/mp3">
+    </audio>
+    <section class="post-idea">
+        <div class="form-container" style = "animation: fadeInBackground 2s ease-in-out forwards">
+            <h2 class="form-title">Submit Your Idea</h2>
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="alert {{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <form id="idea-form" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-fields">
+                    {{ form.as_p }}
+                </div>
+                <div class="form-buttons">
+                    <button class="btn submit-btn" type="submit" name="action" value="submit">Submit Idea</button>
+                    <button class="btn draft-btn" type="submit" name="action" value="save_draft">Save as Draft</button>
+                    <button class="btn preview-btn" type="button" onclick="previewIdea()">Preview</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    
+    <style>
+    /* Section Styling */
+    .post-idea {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 20px;
+    }
+    
+    /* Form Container */
+    .form-container {
+        
+        background: rgba(255, 255, 255, 0.413);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        max-width: 600px;
+        width: 100%;
+    }
+    
+    /* Title Styling */
+    .form-title {
+        text-align: center;
+        font-size: 50px;
+        color: #ffffff;
+        margin-bottom: 20px;
+    }
+    
+    /* Message Alerts */
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+    
+    .messages .alert {
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        color: white;
+    }
+    
+    .messages .alert.success {
+        background-color: #28a745;
+    }
+    
+    .messages .alert.error {
+        background-color: #dc3545;
+    }
+    
+    .messages .alert.info {
+        background-color: #17a2b8;
+    }
+    
+    /* Form Fields */
+    .form-fields {
+        margin-bottom: 20px;
+    }
+    
+    textarea, input, select {
+        margin: 0px;
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 16px;
+        background-color: #f9f9f9;
+        margin-bottom: 10px;
+    }
+    
+    /* Buttons */
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    
+    .btn {
+        flex: 1;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        text-align: center;
+    }
+    
+    .submit-btn {
+        background-color: #28a745;
+        color: white;
+    }
+    
+    .submit-btn:hover {
+        background-color: #218838;
+    }
+    
+    .draft-btn {
+        background-color: #ffc107;
+        color: white;
+    }
+    
+    .draft-btn:hover {
+        background-color: #e0a800;
+    }
+    
+    .preview-btn {
+        background-color: #007bff;
+        color: white;
+    }
+    
+    .preview-btn:hover {
+        background-color: #0056b3;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .form-buttons {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+    </style>
+    
+</body>
+{% endblock %}

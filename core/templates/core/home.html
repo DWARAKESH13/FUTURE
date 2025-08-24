@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home - Fubo{% endblock %}
+
+{% block content %}
+
+
+<div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="static\core\img\All Alone in the Night - Time-lapse footage of the Earth as seen from the ISS - David Peterson (1080p, h264, youtube).mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <audio loop autoplay>
+      <source src="static\core\img\music.mp3" type="audio/mp3">
+  </audio>
+  </div>
+  <div class="content">
+    <section class="main-banner">
+        <h1 style= "margin-top: 18px; margin-bottom: 5px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 75px;">What is Fubo?</h1>
+        <p style="animation: fadeInBackground 3s ease-in-out forwards !important;  margin-top: 0px; font-size: 20px;">Future Bomb or FUBO is an innovative idea-submission platform where users can share, discuss, and <br> refine groundbreaking concepts. It serves as a creative hub for entrepreneurs, inventors, and visionaries,<br> providing tools for collaboration, feedback, and project development. The platform encourages <br> community-driven innovation by connecting contributors with like-minded individuals, potential<br> mentors, and investors to bring transformative ideas to life.</p>
+        <a href="{% url 'submit_idea' %}" class="submit-idea-container">
+            <div class="btn-bg">
+                <img src="static/core/img/postarrow.png" alt="Post Arrow" style="width:auto;height: 80px;"/>
+            </div>
+            <img src="static/core/img/post.gif" class="post-gif" alt="Post GIF" />
+        </a>
+
+    </section>
+    
+    
+       
+        
+   
+    
+ 
+
+
+{% endblock %}

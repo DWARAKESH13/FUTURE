@@ -1,0 +1,195 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Register - Fubo{% endblock %}
+
+{% block content %}
+<body style="background-image: url('{% static "core/img/f.gif" %}'); background-size: cover; background-repeat:no-repeat;">
+<section class="register-section" style = "animation: fadeInBackground 2s ease-in-out forwards">
+    <div class="register-container">
+        <h2 class="register-title">Create Your Account</h2>
+        <p class="register-subtitle">Nothing is more dangerous than an IDEA<br> when it is the only one you have.
+        </p>
+        <form class="register-form" method="post">
+            {% csrf_token %}
+
+            <!-- Username Field -->
+            <div class="form-group">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                <div class="instructions">
+                    <strong>Note:</strong> Your username should be unique and have 30 characters or fewer. It can include letters, digits, and @/./+/-/_.
+                </div>
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                {{ form.full_name.label_tag }}
+                {{ form.full_name }}
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                {{ form.date_of_birth.label_tag }}
+                {{ form.date_of_birth }}
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+                {{ form.phone_number.label_tag }}
+                {{ form.phone_number }}
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+                <div class="instructions">
+                    <strong>Note:</strong> Your password must be at least 8 characters long and cannot be entirely numeric.
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+            </div>
+
+            <!-- Submit Button -->
+            <button class="btn register-btn" type="submit">Register</button>
+        </form>
+        <p class="login-link">
+            Already have an account? 
+            <a href="{% url 'login' %}" class="login-link-btn">Login here</a>
+        </p>
+    </div>
+</section>
+</body>
+<style>
+/* Section Styling */
+.register-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+/* Container */
+.register-container {
+    background: rgba(255, 255, 255, 0.644);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Title and Subtitle */
+.register-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.register-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Form Styling */
+.register-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #f9f9f9;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Instructions Styling */
+.instructions {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.register-btn {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.register-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Login Link */
+.login-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.login-link-btn {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.login-link-btn:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .register-container {
+        padding: 20px;
+    }
+
+    .register-title {
+        font-size: 20px;
+    }
+}
+</style>
+{% endblock %}

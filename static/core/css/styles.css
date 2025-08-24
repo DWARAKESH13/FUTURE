@@ -1,0 +1,136 @@
+/* styles.css */
+
+@keyframes fadeInBackground {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #33333300;
+    color: white;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.main-banner, .features {
+    padding: 0px;
+    background-color: #f4f4f400;
+    margin: 0px 0;
+}
+
+.post-idea {
+    
+    margin-left: 23%;
+    align-content: center;
+    text-align: center;
+    width: 800px; 
+    padding: 20px;
+}
+
+footer {
+    margin-top: 175px;
+    padding: 10px;
+    background-color: #33333300;
+    color: white;
+    text-align: center;
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+footer ul li a {
+    color: white;
+    text-decoration: none;
+}
+.logo img {
+    width: 75px;  /* Adjust the width as needed */
+    height: 75px;  /* Maintain aspect ratio */
+}
+
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Behind all other content */
+    overflow: hidden;
+  }
+  
+  .video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures video covers the entire screen */
+  }
+
+  .backgroundimage{
+    background-repeat: repeat;
+    background-position: fill;
+}
+
+.content {
+    margin: 0px 20px;
+    color: white; /* Text stands out against the video */
+    z-index: 1;
+    text-align: left;
+    font-family: Arial, sans-serif;
+    padding: 0px;
+    animation: fadeInBackground 3s ease-in-out forwards;
+
+  }
+
+  .submit-idea-container {
+    position: relative; /* Creates a positioning context for child elements */
+    display: inline-block; /* Ensures the content stays inline */
+}
+
+.btn-bg {
+    position: relative; /* Keeps it in flow within the container */
+    z-index: 0; /* Background layer */
+    margin-top: 0px;
+    margin-left: 800px; /* Adjust as necessary */
+}
+
+.btn-bg img {
+    width: auto;
+    height: 250px; /* Adjust height of the background image */
+}
+
+.post-gif {
+    margin-left: 450px;
+    margin-top: 80px;
+    position: absolute; /* Allows precise placement over the btn-bg */
+    top: 50%; /* Adjust this value to align the overlay */
+    left: 50%; /* Adjust this value to align the overlay */
+    transform: translate(-50%, -50%); /* Center the image exactly */
+    z-index: 0; /* Foreground layer */
+    width: auto;
+    height: 250px; /* Adjust height of the overlay */
+    animation: fadeInBackground 8s ease-in-out forwards;
+
+}

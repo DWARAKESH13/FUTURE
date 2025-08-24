@@ -1,0 +1,95 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Admin Dashboard - Fubo{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<!-- Navigation Panel -->
+<div class="nav-panel">
+    <ul>
+        <li><a href="{% url 'admin:accounts_customuser_changelist' %}">Manage Users</a></li>
+        <li><a href="{% url 'admin:ideas_projectidea_changelist' %}">Manage Ideas</a></li>
+        <li><a href="{% url 'admin:ideas_category_changelist' %}">Manage Categories</a></li>
+        <li><a href="{% url 'admin:auth_group_changelist' %}">Manage Panel Members</a></li>
+    </ul>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats-section">
+    <h3>Site Statistics</h3>
+    <p>Total Users: {{ total_users }}</p>
+    <p>Ideas Submitted: {{ total_ideas }}</p>
+    <p>Pending Approvals: {{ pending_approvals }}</p>
+</div>
+
+<!-- Users List -->
+<div class="users-list">
+    <h3>Users List</h3>
+    <ul>
+        {% for user in users %}
+            <li>{{ user.username }} - {{ user.email }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Moderation Queue -->
+<div class="moderation-queue">
+    <h3>Moderation Queue</h3>
+    <ul>
+        {% for idea in pending_ideas %}
+            <li>
+                {{ idea.title }} [Overall Rating: {{ idea.overall_rating }}]
+                <a href="{% url 'approve_idea' idea.id %}">Approve</a>
+                <a href="{% url 'reject_idea' idea.id %}">Reject</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Idea List -->
+<div class="idea-list">
+    <h3>Idea List</h3>
+    <form method="get" action="{% url 'admin_dashboard' %}">
+        <input type="text" name="search" placeholder="Search ideas...">
+        <label for="category">Category:</label>
+        <select name="category" id="category">
+            <option value="">All</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="date">Date:</label>
+        <select name="date" id="date">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+        </select>
+
+        <label for="rating">Overall Rating:</label>
+        <select name="rating" id="rating">
+            <option value="highest">Highest</option>
+            <option value="lowest">Lowest</option>
+        </select>
+
+        <label for="featured_rating">Featured Rating:</label>
+        <select name="featured_rating" id="featured_rating">
+            <option value="highest">Highest</option>
+            <option value="lowest">Lowest</option>
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    <ul>
+        {% for idea in ideas %}
+            <li>
+                {{ idea.title }} - {{ idea.basic_description }} (Submitted on {{ idea.created_at }})
+                <a href="{% url 'edit_idea' idea.id %}">Edit</a>
+                <a href="{% url 'delete_idea' idea.id %}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}
